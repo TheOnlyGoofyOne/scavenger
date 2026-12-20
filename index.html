@@ -461,6 +461,11 @@ function render() {
   }
 }
 
+// ---------- boot ----------
+// Build the world BEFORE the first frame — render() needs player/obstacles/camera
+// even while sitting on the menu screen.
+resetGame();
+
 // ---------- loop ----------
 let last = performance.now();
 function frame(now) {
