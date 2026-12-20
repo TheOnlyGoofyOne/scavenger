@@ -46,8 +46,8 @@ const ZOMBIE = {
   r: 14,
   minSpeed: 45,
   maxSpeed: 105,
-  baseSpawnInterval: 2.6,   // seconds — shrinks over time
-  minSpawnInterval: 0.7,
+  baseSpawnInterval: 2.0,   // seconds — shrinks over time (was 2.6, +30% more zombies)
+  minSpawnInterval: 0.54,   // was 0.7, scaled to match
 };
 const PICKUP = { r: 11, foodValue: 38, waterValue: 44, maxOnMap: 14 };
 
@@ -160,7 +160,7 @@ function resetGame() {
   pickupTimer = 0;
   flashText = null;
   for (let i = 0; i < 6; i++) spawnPickup(i % 2 === 0 ? "food" : "water");
-  for (let i = 0; i < 4; i++) spawnZombie();
+  for (let i = 0; i < 5; i++) spawnZombie();
 }
 
 function toast(msg) { flashText = { msg, t: 1.6 }; }
